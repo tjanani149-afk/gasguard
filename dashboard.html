@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gas Guard — Smart Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle menu">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="toast-stack" id="toastStack"></div>
+
+<div class="dash-app">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4C32 4 18 20 18 33C18 43.5 24 52 32 52C40 52 46 43.5 46 33C46 27 43 22 43 22C43 22 41 27 37 29C38 24 36 16 32 4Z" fill="url(#flameGradS)"/>
+        <defs>
+          <linearGradient id="flameGradS" x1="18" y1="4" x2="46" y2="52" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffb35c"/>
+            <stop offset="1" stop-color="#ff7a45"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div>
+        <div class="name">Gas Guard</div>
+        <div class="tag">Smart dashboard</div>
+      </div>
+    </div>
+
+    <ul class="sidebar-nav" id="sidebarNav">
+      <li>
+        <button class="nav-btn active" data-target="gas-level" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L4 6V11C4 16 7.5 20.5 12 22C16.5 20.5 20 16 20 11V6L12 2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+          Gas Level
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="days-remaining" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Days Remaining
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="leak-status" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C16.5 20.5 20 16 20 11V6L12 2L4 6V11C4 16 7.5 20.5 12 22Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Leak Status
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="connection-status" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5C9 8.5 15 8.5 19 12.5M8 15.5C10.5 13 13.5 13 16 15.5M11 18.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Connection Status
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="repair-alert" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Repair Alert
+        </button>
+      </li>
+      <li>
+        <button class="nav-btn" data-target="technicians" type="button">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3.13C17.7699 3.58317 19 5.17755 19 7C19 8.82245 17.7699 10.4168 16 10.87M21 21V19C21 17.1362 19.7252 15.5701 18 15.13M3 21V19C3 16.7909 4.79086 15 7 15H11C13.2091 15 15 16.7909 15 19V21M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Technicians
+        </button>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" id="logoutBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H9M16 17L21 12L16 7M21 12H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Log out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===== Main content ===== -->
+  <main class="dash-main">
+
+    <header class="dash-topbar">
+      <div class="dash-topbar-title">
+        <h1 id="sectionTitle">Gas Level</h1>
+        <p id="sectionSub">Live cylinder reading from your connected sensor</p>
+      </div>
+      <div class="dash-user">
+        <div class="hello">
+          Welcome back
+          <strong id="userName">—</strong>
+        </div>
+        <div class="avatar-initials" id="avatarInitials">–</div>
+      </div>
+    </header>
+
+    <div class="diagnostic-btn-wrap">
+      <button class="btn-ghost" id="diagnosticBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4V9H4.582M19.938 11A8.001 8.001 0 004.582 9M4 15A8.001 8.001 0 0019.418 15M20 20V15H19.418" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="diagnosticLabel">Run Diagnostic</span>
+      </button>
+    </div>
+
+    <!-- ---- Section: Gas Level ---- -->
+    <section class="dash-section active" id="gas-level">
+      <div class="dash-grid">
+        <div class="glass-card card span-6 gauge-card">
+          <div class="section-heading" style="justify-content:center;">
+            <h2>Cylinder Gas Level</h2>
+          </div>
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffb35c"/>
+                  <stop offset="100%" stop-color="#ff7a45"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-track" cx="100" cy="100" r="82" stroke-width="14" fill="none"/>
+              <circle id="gaugeFill" class="gauge-fill" cx="100" cy="100" r="82" stroke-width="14" fill="none" stroke-dasharray="515.2" stroke-dashoffset="515.2"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-value"><span id="gasLevelValue">40</span>%</div>
+              <div class="gauge-label">Cylinder full</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card card span-6 cylinder-card">
+          <div class="section-heading" style="justify-content:center;">
+            <h2>Live Cylinder Fill</h2>
+          </div>
+
+          <div class="cylinder-scene">
+            <div class="cylinder-glow" id="cylinderGlow"></div>
+
+            <div class="cylinder">
+              <div class="cylinder-valve"></div>
+              <div class="cylinder-neck"></div>
+              <div class="cylinder-body">
+                <div class="cylinder-tick" style="bottom:70%;"></div>
+                <div class="cylinder-tick" style="bottom:30%;"></div>
+                <div class="cylinder-fill" id="cylinderFill" style="height:40%;">
+                  <svg class="cylinder-wave wave-back" viewBox="0 0 600 40" preserveAspectRatio="none">
+                    <path d="M0,20 C75,40 150,0 225,20 C300,40 375,0 450,20 C525,40 600,0 675,20 L675,40 L0,40 Z"/>
+                  </svg>
+                  <svg class="cylinder-wave wave-front" viewBox="0 0 600 40" preserveAspectRatio="none">
+                    <path d="M0,22 C75,2 150,42 225,22 C300,2 375,42 450,22 C525,2 600,42 675,22 L675,40 L0,40 Z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="cylinder-percent" id="cylinderPercent">40%</div>
+            <div class="cylinder-label">Cylinder Level</div>
+          </div>
+
+          <div class="level-controls">
+            <button class="btn-ghost" id="levelDecreaseBtn" type="button">− Decrease</button>
+            <button class="btn-ghost" id="levelRandomBtn" type="button">🎲 Random</button>
+            <button class="btn-ghost" id="levelIncreaseBtn" type="button">+ Increase</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Section: Days Remaining + Calendar ---- -->
+    <section class="dash-section" id="days-remaining">
+      <div class="dash-grid">
+        <div class="glass-card card span-5">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>Estimated Days Left</h2>
+              <p>Based on current gas level</p>
+            </div>
+          </div>
+          <div class="stat-value"><span id="daysRemaining">4</span> days</div>
+          <p class="stat-caption" id="daysCaption">Calculated as gas level ÷ 10</p>
+
+          <div class="alert-card ok" id="daysAlertCard">
+            <div class="alert-icon" id="daysAlertIcon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="alert-title" id="daysAlertTitle">Comfortable buffer</div>
+              <div class="alert-text" id="daysAlertText">Your supply is in good shape — nothing to action yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card card span-7">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 3V7M16 3V7M3 10H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 14H8.01M12 14H12.01M16 14H16.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>1-Year Calendar</h2>
+              <p id="calendarSub">Today and your projected empty-cylinder date</p>
+            </div>
+          </div>
+          <div class="calendar-wrap" id="yearCalendar"><!-- injected by script.js --></div>
+          <div class="calendar-legend">
+            <span><span class="legend-swatch today"></span>Today</span>
+            <span><span class="legend-swatch remaining"></span>Remaining supply</span>
+            <span><span class="legend-swatch depletion"></span>Day 0 — cylinder empty</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Section: Leak Status ---- -->
+    <section class="dash-section" id="leak-status">
+      <div class="diagnostic-btn-wrap" style="margin-bottom:4px;">
+        <button class="btn-ghost" id="leakToggleBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="leakToggleLabel">Trigger Leak (Test)</span>
+        </button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="glass-card card span-7" id="leakCard">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 22C16.5 20.5 20 16 20 11V6L12 2L4 6V11C4 16 7.5 20.5 12 22Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h2>Leak Status</h2>
+              <p>Live sensor reading</p>
+            </div>
+          </div>
+          <span class="pill pill-safe" id="leakagePill"><span class="dot"></span><span id="leakageText">SAFE — No Leak Detected</span></span>
+
+          <div class="alert-card ok" id="leakAlertCard">
+            <div class="alert-icon" id="leakAlertIcon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="alert-title" id="leakAlertTitle">No leak detected</div>
+              <div class="alert-text" id="leakAlertText">Sensor reading nominal — everything looks normal.</div>
+            </div>
+          </div>
+
+          <!-- emergency instructions, shown only in DANGER state -->
+          <div class="emergency-box" id="emergencyBox" style="display:none;">
+            <div class="emergency-header">
+              <span class="alarm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span>Alarm sounding — emergency protocol active</span>
+            </div>
+            <ul class="emergency-list">
+              <li>Turn off the regulator immediately</li>
+              <li>Open windows and doors for ventilation</li>
+              <li>Avoid using electrical switches or open flames</li>
+            </ul>
+            <button class="btn-emergency" id="emergencyActionBtn" type="button">🆘 Emergency Action</button>
+
+            <div class="valve-status" id="valveStatus">
+              <span class="valve-dot" id="valveDot"></span>
+              <span id="valveStatusText">Valve: OPEN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card card span-5">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h2>How it works</h2>
+              <p>Automatic safety response</p>
+            </div>
+          </div>
+          <p class="stat-caption" style="line-height:1.7;">
+            When the sensor detects a leak signature, Gas Guard immediately flags the cylinder as
+            <strong>DANGER</strong>, sounds an alarm, and shows emergency instructions. Pressing
+            <strong>Emergency Action</strong> simulates closing the automatic shut-off valve.
+            Use <strong>Trigger Leak (Test)</strong> above to simulate a leak for demo purposes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Section: Connection Status ---- -->
+    <section class="dash-section" id="connection-status">
+      <div class="diagnostic-btn-wrap" style="margin-bottom:4px;">
+        <button class="btn-ghost" id="connectionToggleBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5C9 8.5 15 8.5 19 12.5M8 15.5C10.5 13 13.5 13 16 15.5M11 18.5H13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span id="connectionToggleLabel">Toggle Connection (Test)</span>
+        </button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="glass-card card span-6">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 12.5C9 8.5 15 8.5 19 12.5M8 15.5C10.5 13 13.5 13 16 15.5M11 18.5H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>Connection Status</h2>
+              <p>Sensor device link</p>
+            </div>
+          </div>
+          <span class="pill pill-safe" id="connectionPill"><span class="dot"></span><span id="connectionText">Connected</span></span>
+
+          <div class="alert-card ok" id="connectionAlertCard">
+            <div class="alert-icon" id="connectionAlertIcon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="alert-title" id="connectionAlertTitle">Sensor Online</div>
+              <div class="alert-text" id="connectionAlertText">Sensor last synced moments ago.</div>
+            </div>
+          </div>
+
+          <div class="sync-row">
+            <span>Last synced: <strong id="lastSyncedTime">just now</strong></span>
+            <button class="btn-reconnect" id="reconnectBtn" type="button" style="display:none;">Reconnect</button>
+          </div>
+
+          <!-- GSM backup system, shown only while disconnected -->
+          <div class="backup-box" id="backupBox" style="display:none;">
+            <div class="backup-header">
+              <span class="backup-dot"></span>
+              <span>Backup System Active (GSM)</span>
+            </div>
+            <ul class="backup-list">
+              <li id="backupSms">📩 SMS alert sent to registered number</li>
+              <li>🛰️ Offline monitoring active via GSM module</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card card span-6">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 10V3L4 14H11L11 21L20 10H13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h2>Troubleshooting</h2>
+              <p>If it shows disconnected</p>
+            </div>
+          </div>
+          <p class="stat-caption" style="line-height:1.7;">
+            Check that the sensor unit has power and is within Wi-Fi range. If Wi-Fi stays down,
+            Gas Guard automatically falls back to its <strong>GSM backup module</strong> so your
+            cylinder is still monitored and you'll still get SMS alerts. Press
+            <strong>Reconnect</strong> to retry the Wi-Fi link.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Section: Repair Alert ---- -->
+    <section class="dash-section" id="repair-alert">
+      <div class="dash-grid">
+        <div class="glass-card card span-12 alert-card" id="repairAlertCard">
+          <div class="alert-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18A2 2 0 003.54 21H20.46A2 2 0 0022.18 18L13.71 3.86A2 2 0 0010.29 3.86Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="alert-title">Service required in 2 days</div>
+            <div class="alert-text">Your regulator is due for a routine safety inspection. Book a certified technician from the Technicians tab before the service window closes.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- Section: Technicians ---- -->
+    <section class="dash-section" id="technicians">
+      <div class="dash-grid">
+        <div class="glass-card card span-12">
+          <div class="section-heading">
+            <div class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 3.13C17.7699 3.58317 19 5.17755 19 7C19 8.82245 17.7699 10.4168 16 10.87M21 21V19C21 17.1362 19.7252 15.5701 18 15.13M3 21V19C3 16.7909 4.79086 15 7 15H11C13.2091 15 15 16.7909 15 19V21M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h2>Available Technicians</h2>
+              <p>Certified partners you can book directly</p>
+            </div>
+          </div>
+
+          <div class="tech-search">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input type="text" id="techSearch" placeholder="Search technician by name…" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Age</th>
+                  <th>Phone Number</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="techTableBody">
+                <!-- rows injected by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
