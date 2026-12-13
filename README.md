@@ -1,2 +1,2 @@
-# gasguard
-An IoT-based gas leakage detection and monitoring system that detects gas leaks, monitors cylinder levels, provides safety alerts, and helps users access gas connection and repair information.
+# GasGuard
+GasGuard is an IoT-based Smart Gas Leakage Detection and Cylinder Monitoring System featuring an interactive web dashboard. It provides ration-card-based user authentication, real-time gas level monitoring, estimated cylinder usage days, gas leakage detection, safety alerts, and automatic gas shut-off functionality. The dashboard also provides gas connection details, repair information, and technician support to improve household safety and gas management.
